@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/__l5e/assets-v1/:path*",
+      "destination": "/media/:path*",
+      "permanent": true
+    }
+  ]
+}
