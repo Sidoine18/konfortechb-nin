@@ -19,7 +19,7 @@ export const WEB3FORMS_TIMEOUT_MS = 20_000;
 
 export const FORM_SUCCESS_TITLE = "Demande envoyée !";
 export const FORM_SUCCESS_MESSAGE =
-  "Merci de nous avoir contactés. Votre demande a bien été transmise à l’équipe KONFORTECH BÉNIN. Nous reviendrons vers vous dans les meilleurs délais.";
+  "Merci de nous avoir contactés. Votre demande a été prise en compte et notre équipe KONFORTECH BÉNIN vous répondra dans les meilleurs délais. Si vous ne recevez pas de retour sous 48 heures ouvrées, veuillez nous contacter par téléphone ou WhatsApp.";
 export const FORM_ERROR_MESSAGE =
   "Une erreur est survenue lors de l’envoi de votre demande. Vos informations n’ont pas pu être transmises. Veuillez réessayer ou nous contacter directement par téléphone ou WhatsApp.";
 
