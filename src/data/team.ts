@@ -80,6 +80,26 @@ export const team: TeamMember[] = [
     linkedin: 'https://www.linkedin.com/in/beno%C3%AEt-a%C3%AFzan-2641563b5/',
     order: 4,
   },
+  {
+    slug: 'ananias-geovyres-assokou',
+    name: 'Ananias Géovyrès ASSOKOU',
+    role: 'Électrotechnicien & Graphiste',
+    photo: '/gallery/team/ananias-geovyres-assokou.jpg',
+    photoAlt: 'Ananias Géovyrès ASSOKOU, électrotechnicien et graphiste chez KONFORTECH BÉNIN',
+    bio: 'Ananias prend en charge les travaux liés à l’électrotechnique ainsi que la conception graphique. Il participe à la réalisation des projets techniques et à la création de supports visuels pour KONFORTECH BÉNIN.',
+    expertise: ['Électrotechnique', 'Graphisme'],
+    order: 5,
+  },
+  {
+    slug: 'madoche-mahoulome-tokou',
+    name: 'Madoché Mahoulomè TOKOU',
+    role: 'Technicien supérieur en énergies renouvelables et systèmes énergétiques',
+    photo: '/gallery/team/madoche-mahoulome-tokou.jpg',
+    photoAlt: 'Madoché Mahoulomè TOKOU, technicien supérieur en énergies renouvelables et systèmes énergétiques chez KONFORTECH BÉNIN',
+    bio: 'Madoché contribue aux activités techniques de KONFORTECH BÉNIN dans le domaine des énergies renouvelables. Il intervient sur les questions liées aux systèmes énergétiques et aux solutions adaptées aux besoins des projets.',
+    expertise: ['Énergies renouvelables', 'Systèmes énergétiques'],
+    order: 6,
+  },
 ];
 
 /** Membres triés par ordre d'affichage. */
