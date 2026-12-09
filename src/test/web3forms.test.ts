@@ -4,9 +4,13 @@ import {
   FORM_ERROR_MESSAGE,
   FORM_SUCCESS_MESSAGE,
   WEB3FORMS_ACCESS_KEY,
+  WEB3FORMS_TIMEOUT_MS,
 } from "@/lib/web3forms";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 const ok = () => new Response(JSON.stringify({ success: true }), { status: 200 });
 
@@ -51,6 +55,40 @@ describe("Livraison Web3Forms depuis le navigateur", () => {
   it("ne confirme pas un HTTP 200 sans success:true", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ message: "?" }), { status: 200 })));
     expect((await deliverCorporateForm("Contact", { a: "2" })).ok).toBe(false);
+  });
+
+  it("ne confirme pas une réponse HTTP 200 avec success:false", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ success: false }), { status: 200 })));
+    expect(await deliverCorporateForm("Contact", { a: "success-false" })).toEqual({
+      ok: false,
+      message: FORM_ERROR_MESSAGE,
+    });
+  });
+
+  it("retourne une erreur lorsque le délai maximal est dépassé", async () => {
+    vi.useFakeTimers();
+
+    const fetchMock = vi.fn(
+      (_url: RequestInfo | URL, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener(
+            "abort",
+            () => reject(new DOMException("Aborted", "AbortError")),
+            { once: true },
+          );
+        }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    const pending = deliverCorporateForm("Contact", { a: "timeout" });
+    await vi.advanceTimersByTimeAsync(WEB3FORMS_TIMEOUT_MS);
+
+    await expect(pending).resolves.toEqual({
+      ok: false,
+      message: FORM_ERROR_MESSAGE,
+    });
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it("ne confirme pas une réponse qui n'est pas du JSON", async () => {
