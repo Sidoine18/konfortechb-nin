@@ -98,6 +98,7 @@ export const team: TeamMember[] = [
     photoAlt: 'Madoché Mahoulomè TOKOU, technicien supérieur en énergies renouvelables et systèmes énergétiques chez KONFORTECH BÉNIN',
     bio: 'Madoché contribue aux activités techniques de KONFORTECH BÉNIN dans le domaine des énergies renouvelables. Il intervient sur les questions liées aux systèmes énergétiques et aux solutions adaptées aux besoins des projets.',
     expertise: ['Énergies renouvelables', 'Systèmes énergétiques'],
+    linkedin: 'https://www.linkedin.com/in/mahoulom%C3%A8-madoch%C3%A9-tokou-68174a408/',
     order: 6,
   },
 ];
