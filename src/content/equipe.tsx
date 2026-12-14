@@ -42,23 +42,12 @@ export default function TeamPage() {
 
   return <>
     <JsonLd data={teamLd} />
-    {/* Bandeau sans image : titre, texte et accès rapide à chaque membre. */}
+    {/* Bandeau sans image. */}
     <section className="team-editorial-hero" style={{ minHeight: "auto" }}>
       <div className="container-page team-editorial-hero-copy">
         <span className="team-editorial-kicker">Des responsabilités claires. Une ambition commune.</span>
         <h1>L’équipe<br /><em>KONFORTECH BÉNIN.</em></h1>
         <p>La vision, le numérique, la relation client, les partenariats et la rigueur administrative : des compétences complémentaires au service de vos projets.</p>
-        <nav aria-label="Accès rapide aux membres de l’équipe" className="mt-8">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-            {members.map((m) => (
-              <li key={m.slug}>
-                <a href={`#${m.slug}`} className="underline underline-offset-4 hover:opacity-80">
-                  {shortName(m.name)} <span style={{ opacity: 0.7 }}>· {m.role.split(/ — | & | et /)[0]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
         <a href="#collectif" className="team-editorial-discover">Rencontrer le collectif <ArrowDown aria-hidden /></a>
       </div>
     </section>
