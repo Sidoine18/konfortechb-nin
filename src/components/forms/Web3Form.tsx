@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Loader2, CheckCircle2 } from "lucide-react";
-import { deliverCorporateForm, FORM_ERROR_MESSAGE, FORM_SUCCESS_MESSAGE, FORM_SUCCESS_TITLE } from "@/lib/web3forms";
+import {
+  deliverCorporateForm,
+  FORM_ERROR_MESSAGE,
+  FORM_SUCCESS_MESSAGE,
+  FORM_SUCCESS_TITLE,
+  WEB3FORMS_ACCESS_KEY,
+  WEB3FORMS_ENDPOINT,
+} from "@/lib/web3forms";
 import { SITE, whatsappLink } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 export type FieldSpec = {
@@ -33,6 +40,7 @@ export function Web3Form({
   const successRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [invalid, setInvalid] = useState("");
 
   useEffect(() => {
     if (state === "success") {
@@ -45,11 +53,19 @@ export function Web3Form({
     e.preventDefault();
     if (sending.current) return;
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
+    setInvalid("");
+    if (!form.reportValidity()) {
+      // Retour visible dans tous les cas : jamais de clic « sans effet ».
+      setInvalid("Veuillez remplir tous les champs obligatoires (*) avec des informations valides, puis cocher la case de consentement.");
+      return;
+    }
     const data = Object.fromEntries(
       Array.from(new FormData(form).entries()).filter(([, v]) => typeof v === "string"),
     ) as Record<string, string>;
-    if (data["botcheck"]) return; // champ piège anti-spam rempli : robot
+    // Champ piège anti-spam (case à cocher invisible, méthode officielle Web3Forms) :
+    // une case ne peut pas être remplie par la saisie automatique du navigateur,
+    // contrairement à un champ texte qui bloquait l'envoi des visiteurs sans aucun message.
+    if (data["botcheck"]) return;
     sending.current = true;
     setState("loading");
     setMessage("");
@@ -81,9 +97,19 @@ export function Web3Form({
     );
 
   return (
-    <form onSubmit={onSubmit} className="contact-form" aria-busy={state === "loading"}>
+    <form
+      onSubmit={onSubmit}
+      method="post"
+      action={WEB3FORMS_ENDPOINT}
+      className="contact-form"
+      aria-busy={state === "loading"}
+    >
+      {/* Secours si JavaScript n'est pas actif : le formulaire part directement chez Web3Forms. */}
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+      <input type="hidden" name="subject" value={subject} />
+      <input type="hidden" name="from_name" value="Site KONFORTECH BÉNIN" />
       <div className="sr-only" aria-hidden>
-        <input name="botcheck" tabIndex={-1} autoComplete="off" />
+        <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
       </div>
       {Object.entries(hiddenFields ?? {}).map(([k, v]) => (
         <input type="hidden" key={k} name={k} value={v} />
@@ -130,6 +156,11 @@ export function Web3Form({
         <input type="checkbox" name="consentement" required />
         {consentLabel ?? "J’accepte que KONFORTECH BÉNIN me contacte au sujet de ma demande."}
       </label>
+      {invalid && (
+        <p role="alert" className="form-error">
+          {invalid}
+        </p>
+      )}
       {state === "error" && (
         <div role="alert" className="form-error">
           <p>{message}</p>
