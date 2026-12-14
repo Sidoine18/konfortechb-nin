@@ -6,7 +6,7 @@ import SiteLink from "@/components/site/SiteLink";
 
 export function MemberCard({ member }: { member: TeamMember }) {
   return (
-    <article className={`team-profile ${member.isDirector ? "team-profile-director" : ""}`} data-reveal>
+    <article id={member.slug} style={{ scrollMarginTop: 110 }} className={`team-profile ${member.isDirector ? "team-profile-director" : ""}`} data-reveal>
       <div className="team-profile-portrait">
         {member.photo ? <Image src={member.photo} alt={member.photoAlt ?? member.name} width={640} height={800} className="team-profile-photo" /> : <span>{member.name.charAt(0)}</span>}
         <span className="team-profile-index">K / 0{member.order}</span>
