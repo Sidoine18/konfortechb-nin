@@ -19,6 +19,7 @@ import { getGuideAssets } from "@/lib/guide-assets";
 import { getExpertiseImage } from "@/lib/expertise-media";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PartnerRibbon } from "./PartnerRibbon";
+import { TeamBand } from "./TeamBand";
 
 const method = [
   ["Comprendre", "Écoute du besoin, visite technique ou audit digital, cahier des charges clair."],
@@ -239,6 +240,7 @@ export function Home() {
           </div>
         </div>
       </section>
+      <TeamBand />
       <PartnerRibbon />
       <CtaBand />
     </>
