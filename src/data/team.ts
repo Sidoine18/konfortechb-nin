@@ -54,7 +54,7 @@ export const team: TeamMember[] = [
     email: 'tossouseminvo@gmail.com',
     linkedin: 'https://www.linkedin.com/in/gloria-tossou-654483384',
     order: 2,
- },
+  },
 
   {
     slug: 'charlie-agbayahoun-lokossou',
@@ -100,6 +100,18 @@ export const team: TeamMember[] = [
     expertise: ['Énergies renouvelables', 'Systèmes énergétiques'],
     linkedin: 'https://www.linkedin.com/in/mahoulom%C3%A8-madoch%C3%A9-tokou-68174a408/',
     order: 6,
+  },
+  {
+    slug: 'junior-favide',
+    name: 'Sèwanou Junior FAVIDE',
+    role: 'Chargé du développement institutionnel, des partenariats et de la formation',
+    department: 'Développement institutionnel & partenariats',
+    photo: '/gallery/team/junior-favide.jpg',
+    photoAlt: 'Sèwanou Junior FAVIDE, chargé du développement institutionnel, des partenariats et de la formation chez KONFORTECH BÉNIN',
+    bio: 'Junior est chargé du développement institutionnel, des partenariats et de la formation au sein de KONFORTECH BÉNIN.',
+    expertise: ['Développement institutionnel', 'Partenariats', 'Formation'],
+    linkedin: 'https://www.linkedin.com/in/junior-favide-622071324/',
+    order: 7,
   },
 ];
 
