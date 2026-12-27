@@ -113,6 +113,18 @@ export const team: TeamMember[] = [
     linkedin: 'https://www.linkedin.com/in/junior-favide-622071324/',
     order: 7,
   },
+  {
+    slug: 'moise-bignon-agboli',
+    name: 'Moïse Bignon Agboli',
+    role: 'Responsable Technique Froid et Climatisation',
+    department: 'Froid & climatisation',
+    photo: '/gallery/team/Moise-Bignon-Agboli.jpg',
+    photoAlt: 'Moïse Bignon Agboli, responsable technique froid et climatisation chez KONFORTECH BÉNIN',
+    bio: 'Moïse est un technicien supérieur en froid et climatisation et responsable technique froid et climatisation chez KONFORTECH BÉNIN.',
+    expertise: ['Froid', 'Climatisation'],
+    linkedin: 'https://www.linkedin.com/in/mo%C3%AFse-agboli-a596223bb/',
+    order: 8,
+  },
 ];
 
 /** Membres triés par ordre d'affichage. */
